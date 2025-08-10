@@ -1,0 +1,364 @@
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-6 py-8">
+    <!-- Hero Section -->
+    <div class="text-center mb-12">
+        <h2 class="text-5xl font-bold text-white mb-4">
+            Genera Videos con IA
+            <span class="text-purple-300">Ultra Precisos</span>
+        </h2>
+        <p class="text-xl text-purple-100 mb-8 max-w-3xl mx-auto">
+            Convierte texto en videos cinematográficos de alta calidad usando nuestra avanzada inteligencia artificial. 
+            Desde conceptos simples hasta narrativas complejas.
+        </p>
+    </div>
+
+    <!-- Video Generation Interface -->
+    <div class="grid lg:grid-cols-2 gap-8 mb-12">
+        <!-- Input Panel -->
+        <div class="glass-effect rounded-2xl p-8">
+            <h3 class="text-2xl font-semibold text-white mb-6">Crear Video</h3>
+            
+            <div class="space-y-6">
+                <!-- Text Input -->
+                <div>
+                    <label class="block text-purple-200 mb-2">Descripción del Video</label>
+                    <textarea 
+                        id="videoPrompt"
+                        placeholder="Describe el video que quieres generar... Ej: Un astronauta caminando en un planeta alienígena con dos lunas en el cielo, estilo cinematográfico épico"
+                        class="w-full h-32 p-4 bg-white/10 border border-white/20 rounded-lg text-white placeholder-purple-200 focus:outline-none focus:border-purple-400 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Settings -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-purple-200 mb-2">Duración</label>
+                        <select class="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-purple-400">
+                            <option value="5">5 segundos</option>
+                            <option value="10">10 segundos</option>
+                            <option value="15">15 segundos</option>
+                            <option value="30">30 segundos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-purple-200 mb-2">Estilo</label>
+                        <select class="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-purple-400">
+                            <option value="realistic">Realista</option>
+                            <option value="cinematic">Cinematográfico</option>
+                            <option value="animated">Animado</option>
+                            <option value="artistic">Artístico</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-purple-200 mb-2">Resolución</label>
+                        <select class="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-purple-400">
+                            <option value="720p">HD (720p)</option>
+                            <option value="1080p">Full HD (1080p)</option>
+                            <option value="4k">4K Ultra HD</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-purple-200 mb-2">FPS</label>
+                        <select class="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-purple-400">
+                            <option value="24">24 FPS</option>
+                            <option value="30">30 FPS</option>
+                            <option value="60">60 FPS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="border-t border-white/20 pt-6">
+                    <h4 class="text-lg font-semibold text-white mb-4">Opciones Avanzadas</h4>
+                    <div class="space-y-3">
+                        <label class="flex items-center text-purple-200">
+                            <input type="checkbox" class="mr-3 rounded">
+                            Movimiento de cámara dinámico
+                        </label>
+                        <label class="flex items-center text-purple-200">
+                            <input type="checkbox" class="mr-3 rounded">
+                            Efectos de iluminación profesional
+                        </label>
+                        <label class="flex items-center text-purple-200">
+                            <input type="checkbox" class="mr-3 rounded" checked>
+                            Optimización automática de colores
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button 
+                    id="generateBtn"
+                    onclick="generateVideo()"
+                    class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-purple-700 hover:to-blue-700 transition duration-300 neon-glow"
+                >
+                    <span id="btnText">Generar Video</span>
+                    <div id="btnLoading" class="hidden flex items-center justify-center">
+                        <div class="loading-spinner mr-3"></div>
+                        Generando...
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="glass-effect rounded-2xl p-8">
+            <h3 class="text-2xl font-semibold text-white mb-6">Vista Previa</h3>
+            
+            <div id="videoPreview" class="video-preview rounded-lg aspect-video mb-6 flex items-center justify-center">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <p class="text-white/60">Tu video aparecerá aquí</p>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progressContainer" class="hidden mb-6">
+                <div class="flex justify-between text-sm text-purple-200 mb-2">
+                    <span>Progreso de generación</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="w-full bg-white/20 rounded-full h-2">
+                    <div id="progressBar" class="progress-bar bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Video Info -->
+            <div id="videoInfo" class="hidden space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-purple-200">Estado:</span>
+                    <span id="videoStatus" class="text-green-400">Completado</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-purple-200">Duración:</span>
+                    <span class="text-white">10 segundos</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-purple-200">Resolución:</span>
+                    <span class="text-white">1920x1080</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-purple-200">Tamaño:</span>
+                    <span class="text-white">15.2 MB</span>
+                </div>
+            </div>
+
+            <!-- Download Button -->
+            <button id="downloadBtn" class="hidden w-full bg-green-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-green-700 transition duration-300 mt-4">
+                Descargar Video
+            </button>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="mb-12">
+        <h3 class="text-3xl font-bold text-white text-center mb-8">Características Avanzadas</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="feature-card glass-effect rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-purple-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-semibold text-white mb-2">Ultra Rápido</h4>
+                <p class="text-purple-200">Genera videos de alta calidad en segundos, no horas</p>
+            </div>
+            
+            <div class="feature-card glass-effect rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-blue-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-semibold text-white mb-2">Alta Precisión</h4>
+                <p class="text-purple-200">IA entrenada para interpretar texto con máxima fidelidad</p>
+            </div>
+            
+            <div class="feature-card glass-effect rounded-xl p-6 text-center">
+                <div class="w-12 h-12 bg-green-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <h4 class="text-xl font-semibold text-white mb-2">Fácil de Usar</h4>
+                <p class="text-purple-200">Interfaz intuitiva, solo describe y genera</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Generations -->
+    <div class="glass-effect rounded-2xl p-8">
+        <h3 class="text-2xl font-semibold text-white mb-6">Generaciones Recientes</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white/5 rounded-lg p-4">
+                <div class="aspect-video bg-gray-800 rounded-lg mb-3 flex items-center justify-center">
+                    <img src="https://placehold.co/400x225?text=Futuristic+City" alt="Vista aérea de una ciudad futurista con rascacielos iluminados por luces neón azules y moradas, con autos voladores en el cielo nocturno" class="w-full h-full object-cover rounded-lg" />
+                </div>
+                <p class="text-sm text-purple-200">"Ciudad futurista con autos voladores"</p>
+                <p class="text-xs text-white/60 mt-1">Hace 2 horas</p>
+            </div>
+            
+            <div class="bg-white/5 rounded-lg p-4">
+                <div class="aspect-video bg-gray-800 rounded-lg mb-3 flex items-center justify-center">
+                    <img src="https://placehold.co/400x225?text=Alien+Planet" alt="Astronauta solitario caminando en la superficie de un planeta alienígena rojizo con dos lunas brillantes en el cielo estrellado y montañas cristalinas al fondo" class="w-full h-full object-cover rounded-lg" />
+                </div>
+                <p class="text-sm text-purple-200">"Astronauta en planeta alienígena"</p>
+                <p class="text-xs text-white/60 mt-1">Hace 5 horas</p>
+            </div>
+            
+            <div class="bg-white/5 rounded-lg p-4">
+                <div class="aspect-video bg-gray-800 rounded-lg mb-3 flex items-center justify-center">
+                    <img src="https://placehold.co/400x225?text=Magic+Forest" alt="Bosque encantado con árboles bioluminiscentes emitiendo luz azul y verde, con partículas mágicas flotando en el aire brumoso al amanecer" class="w-full h-full object-cover rounded-lg" />
+                </div>
+                <p class="text-sm text-purple-200">"Bosque mágico bioluminiscente"</p>
+                <p class="text-xs text-white/60 mt-1">Hace 1 día</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="text-center py-8 text-purple-200">
+    <p>© 2024 VideoAI Pro. Powered by Advanced AI Technology.</p>
+</footer>
+
+<script>
+    let isGenerating = false;
+
+    function generateVideo() {
+        if (isGenerating) return;
+        
+        const prompt = document.getElementById('videoPrompt').value.trim();
+        if (!prompt) {
+            alert('Por favor, describe el video que quieres generar.');
+            return;
+        }
+
+        isGenerating = true;
+        
+        // Update UI
+        const generateBtn = document.getElementById('generateBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoading = document.getElementById('btnLoading');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const videoPreview = document.getElementById('videoPreview');
+        const videoInfo = document.getElementById('videoInfo');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        // Hide previous results
+        videoInfo.classList.add('hidden');
+        downloadBtn.classList.add('hidden');
+
+        // Show loading state
+        btnText.classList.add('hidden');
+        btnLoading.classList.remove('hidden');
+        progressContainer.classList.remove('hidden');
+        generateBtn.disabled = true;
+
+        // Simulate generation progress
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 100) progress = 100;
+            
+            progressBar.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '%';
+            
+            if (progress >= 100) {
+                clearInterval(progressInterval);
+                completeGeneration();
+            }
+        }, 500);
+
+        function completeGeneration() {
+            setTimeout(() => {
+                // Update video preview
+                videoPreview.innerHTML = `
+                    <video controls class="w-full h-full rounded-lg" poster="https://placehold.co/800x450?text=Generated+Video">
+                        <source src="#" type="video/mp4">
+                        Tu navegador no soporta el elemento video.
+                    </video>
+                `;
+
+                // Show video info and download button
+                videoInfo.classList.remove('hidden');
+                downloadBtn.classList.remove('hidden');
+
+                // Reset button state
+                btnText.classList.remove('hidden');
+                btnLoading.classList.add('hidden');
+                generateBtn.disabled = false;
+                progressContainer.classList.add('hidden');
+                
+                isGenerating = false;
+
+                // Add success animation
+                videoPreview.classList.add('pulse-animation');
+                setTimeout(() => {
+                    videoPreview.classList.remove('pulse-animation');
+                }, 2000);
+            }, 1000);
+        }
+    }
+
+    // Add some interactive effects
+    document.addEventListener('DOMContentLoaded', function() {
+        // Typing animation for placeholder
+        const textarea = document.getElementById('videoPrompt');
+        textarea.addEventListener('focus', function() {
+            if (!this.value) {
+                this.classList.add('typing-animation');
+            }
+        });
+
+        textarea.addEventListener('blur', function() {
+            this.classList.remove('typing-animation');
+        });
+
+        // Feature cards hover effects
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Download functionality
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            // Simulate download
+            const link = document.createElement('a');
+            link.href = '#';
+            link.download = 'video-generado.mp4';
+            link.click();
+            
+            // Show success message
+            this.textContent = 'Descargado!';
+            this.classList.add('bg-green-700');
+            setTimeout(() => {
+                this.textContent = 'Descargar Video';
+                this.classList.remove('bg-green-700');
+            }, 2000);
+        });
+    });
+
+    // Add keyboard shortcut for generation
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            generateVideo();
+        }
+    });
+</script>
